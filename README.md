@@ -1,4 +1,4 @@
-# StatisticalMo
+# rattle
 
 frontenddevs
 ============

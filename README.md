@@ -1,11 +1,13 @@
-gtfs-rt-dump
+# frontenddevs
+
+frontenddevs
 ============
 
 Command-line dumper for GTFS-realtime feeds.
 
 ```
-$ java -jar gtfs-rt-dump.jar -h
-Usage: gtfs-rt-dump [-hV] [--disable-tls-validation] [-H=<String=String>]...
+$ java -jar frontenddevs.jar -h
+Usage: frontenddevs [-hV] [--disable-tls-validation] [-H=<String=String>]...
                     [-X=<enabledExtensions>]... [-f=<protobufPath> |
                     -u=<protobufUrl>] [-U=<username> -P=<password>] COMMAND
 Parse and display the contents of a GTFS-realtime feed in a human-readable
@@ -39,15 +41,15 @@ Commands:
 If pbtext or formatted table output is selected, the timestamp format can be specified:
 
 ```
-$ java -jar gtfs-rt-dump.jar help table
-Usage: gtfs-rt-dump table [--timestamp-format=<timestampFormatter>]
+$ java -jar frontenddevs.jar help table
+Usage: frontenddevs table [--timestamp-format=<timestampFormatter>]
 Formatted table output
       --timestamp-format=<timestampFormatter>
          Valid values: POSIX, ISO_8601_LOCAL, ISO_8601_UTC
 ```
 
 ```
-Usage: gtfs-rt-dump pbtext [--timestamp-format[=<timestampFormatter>]]
+Usage: frontenddevs pbtext [--timestamp-format[=<timestampFormatter>]]
 Protocol Buffer text format output
       --timestamp-format[=<timestampFormatter>]
          Valid values: POSIX, ISO_8601_LOCAL, ISO_8601_UTC
@@ -56,14 +58,14 @@ Protocol Buffer text format output
 To produce formatted timestamps in a timezone other than the OS timezone, set the `user.timezone` Java system property:
 
 ```
-java -Duser.timezone="US/Pacific" -jar gtfs-rt-dump.jar -u http://api.bart.gov/gtfsrt/tripupdate.aspx pbtext --timestamp-format
+java -Duser.timezone="US/Pacific" -jar frontenddevs.jar -u http://api.bart.gov/gtfsrt/tripupdate.aspx pbtext --timestamp-format
 ```
 
 For CSV output, a single feed component must be specified for extraction:
 
 ```
-% java -jar gtfs-rt-dump.jar help csv  
-Usage: gtfs-rt-dump csv <selectedFeedPart>
+% java -jar frontenddevs.jar help csv  
+Usage: frontenddevs csv <selectedFeedPart>
 CSV output
       <selectedFeedPart>   Feed part to extract to CSV. Valid values:
                              FEED_HEADER, TRIP_UPDATES, VEHICLE_POSITIONS,
@@ -74,7 +76,7 @@ CSV output
 Sample usage:
 
 ```
-$ java -jar gtfs-rt-dump.jar -u http://api.bart.gov/gtfsrt/tripupdate.aspx pbtext
+$ java -jar frontenddevs.jar -u http://api.bart.gov/gtfsrt/tripupdate.aspx pbtext
 header {
   gtfs_realtime_version: "1.0"
   incrementality: FULL_DATASET
@@ -91,7 +93,7 @@ entity {
 The JSON output mode can be combined with [jq](https://stedolan.github.io/jq/) to slice and filter the resulting output:
 
 ```
-$ java -jar gtfs-rt-dump.jar -u http://api.bart.gov/gtfsrt/tripupdate.aspx json | jq '[.entity[].tripUpdate | .trip.tripId as $tripId | .stopTimeUpdate[] | {tripId: $tripId, stopId: .stopId, arrival: .arrival.time|todate}] | map(select(.stopId == "EMBR")) | sort_by(.arrival) | .[0:3]'
+$ java -jar frontenddevs.jar -u http://api.bart.gov/gtfsrt/tripupdate.aspx json | jq '[.entity[].tripUpdate | .trip.tripId as $tripId | .stopTimeUpdate[] | {tripId: $tripId, stopId: .stopId, arrival: .arrival.time|todate}] | map(select(.stopId == "EMBR")) | sort_by(.arrival) | .[0:3]'
 [
   {
     "tripId": "4531853SAT",
